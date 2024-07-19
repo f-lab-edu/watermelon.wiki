@@ -1,6 +1,8 @@
 ### 녹화 영상
 ![화면-녹화-영상-2](https://github.com/user-attachments/assets/c545f137-ec8d-4fe6-be83-af4e9603fcd4)
 
+---
+
 ### 아키텍처 디자인:
 콘서트 티켓팅 서비스를 제공하는 웹 백엔드 기획 콘서트 예매 오픈 시간에 티켓 예매 요청에 대량의 트래픽이 몰리는 상황을 가정하여 이를 견고하게 견딜 수 있는 아키텍처 구상
 대용량의 트래픽을 대기열을 통해 비동기 방식으로 buffer를 주어 처리하되, 실시간으로 예매 순번을 조회할 수 있도록 구현
@@ -8,10 +10,13 @@ kafka를 기준으로 producing 하는 main-server와 consuming 하는 consumer-
 
 ![](https://velog.velcdn.com/images/rlafbf222/post/2e6577d9-0e5f-43dd-a28a-deccf9914a7d/image.png)
 
+---
+
 ### ERD:
 
 ![](https://velog.velcdn.com/images/rlafbf222/post/bd19514d-d5bb-45b8-aa42-4312ea1466cc/image.png)
 
+---
 
 ### 전체 예매 백엔드 플로우
 [메인 서버]:
@@ -29,6 +34,8 @@ kafka를 기준으로 producing 하는 main-server와 consuming 하는 consumer-
 6. 예매 상태에 따른 화면 전환:
     * WAIT 상태에서는 예매 대기 화면을 표시.
     * AVAILABLE 상태로 변경되면, 예매 페이지로 진입하여 결제 과정을 진행
+
+---
 
 ### 서버 확장성을 고려한 설계
 인기 있는 콘서트의 경우 콘서트 예매 가능 시간에 대규모 트래픽이 발생합니다. 많은 고객에게 편안한 사용자 경험을  제공하기 위해서 지속적으로 서버 확장이 가능하고 트래픽을 분산시킬 수 있는 scale out이 용이한 설계를 고민했습니다. 고민 결과, 모든 트래픽을 바로 예매 가능한 상태로 만들어 한정된 좌석에 접근하는 방식은 비효율적이라고 판단했고, 예매 플로우 중간에 buffer를 주어 예매 요청을 통한 순번 지정은 real-time으로 하되, 그 외 기능은 서버 뒷 단에서 처리되도록 설계했습니다.
